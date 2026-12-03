@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>z1ki67 — Software & Minecraft Creator</title>
+<style>
+  :root { --bg: #0b0911; --card: #151120; --island: #281423; --accent: #a855f7; --accent-soft: rgba(168,85,247,0.16); --text: #f8fafc; --muted: #94a3b8; --border: rgba(168,85,247,0.34); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: radial-gradient(circle at 50% -12%, #281242 0%, var(--bg) 52%); color: var(--text); min-height: 100vh; line-height: 1.6; overflow-x: hidden; }
+  .container { max-width: 980px; margin: 0 auto; padding: 26px 20px 72px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+  .brand { font-weight: 900; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .lang-btn { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.2s; }
+  .lang-btn:hover { background: var(--accent-soft); }
+  .island-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 34px; }
+  .nox-island { background: var(--island); border: 2px solid var(--accent); box-shadow: 0 0 30px rgba(168,85,247,0.38), inset 0 0 14px rgba(168,85,247,0.16); border-radius: 999px; padding: 10px 24px; display: inline-flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; transition: 0.2s; }
+  .nox-island:hover { transform: scale(1.04); box-shadow: 0 0 40px rgba(168,85,247,0.58); }
+  .nox-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+  .nox-time { font-weight: 800; font-size: 15px; color: #fff; }
+  .nox-emo-tag { font-size: 11px; font-weight: 800; color: #e9d5ff; background: rgba(168,85,247,0.22); padding: 2px 9px; border-radius: 999px; }
+  .nox-status { font-size: 12px; color: #cbd5e1; margin-top: 9px; opacity: 0.82; }
+  .hero { text-align: center; margin-bottom: 52px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; letter-spacing: -0.6px; margin-bottom: 14px; background: linear-gradient(135deg, #ffffff 28%, #d8b4fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { max-width: 640px; margin: 0 auto 26px; color: var(--muted); font-size: 16px; }
+  .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; text-decoration: none; transition: 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 22px rgba(168,85,247,0.36); }
+  .btn-primary:hover { background: #9333ea; transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.13); transform: translateY(-2px); }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .sec-title { font-size: 23px; font-weight: 900; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .f-btn { background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 6px 13px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+  .f-btn.active, .f-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 56px; }
+  .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,0,0,0.48); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: #e9d5ff; margin-bottom: 12px; width: fit-content; }
+  .card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
+  .card-links { display: flex; gap: 10px; }
+  .card-links a, .card-links span { flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; transition: 0.2s; }
+  .link-main { background: var(--accent); color: #fff; }
+  .link-main:hover { background: #9333ea; }
+  .link-sec { background: rgba(255,255,255,0.07); color: #fff; }
+  .link-sec:hover { background: rgba(255,255,255,0.14); }
+  .link-soon { background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px dashed rgba(255,255,255,0.16); cursor: default; }
+  .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .soc-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; transition: 0.2s; }
+  .soc-card:hover { border-color: var(--accent); background: rgba(168,85,247,0.1); transform: translateY(-2px); }
+  .soc-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .soc-info b { display: block; font-size: 15px; }
+  .soc-info span { font-size: 12px; color: var(--muted); }
+  footer { text-align: center; margin-top: 64px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot"></span> z1ki67</div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+  <div class="island-wrap">
+    <div class="nox-island" onclick="cycleEmotion()" title="Кликни на Нокса!">
+      <span class="nox-dot"></span>
+      <canvas id="noxCanvas" width="44" height="22"></canvas>
+      <span class="nox-time" id="noxClock">00:00</span>
+      <span class="nox-emo-tag" id="noxEmoTag">Nox</span>
+    </div>
+    <div class="nox-status" data-ru="Нокс следит за курсором • Нажми на остров, чтобы сменить эмоцию" data-en="Nox follows your cursor • Click the island to switch emotion">Нокс следит за курсором • Нажми на остров, чтобы сменить эмоцию</div>
+  </div>
+  <section class="hero">
+    <h1 data-ru="Создаю удобный софт и атмосферные миры" data-en="Building sleek desktop tools & Minecraft worlds">Создаю удобный софт и атмосферные миры</h1>
+    <p data-ru="Привет! Я z1ki67 — разрабатываю лёгкие утилиты для Windows 11, визуальные инструменты для моддинга и сюжетные сборки с модами для Minecraft." data-en="Hi! I'm z1ki67 — creating lightweight Windows 11 utilities, visual Minecraft modding tools, and story-driven modpacks & mods.">Привет! Я z1ki67 — разрабатываю лёгкие утилиты для Windows 11, визуальные инструменты для моддинга и сюжетные сборки с модами для Minecraft.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary" data-ru="🚀 Проекты" data-en="🚀 Projects">🚀 Проекты</a>
+      <a href="https://t.me/Ember_and_Brass" target="_blank" class="btn btn-ghost">✈️ Telegram</a>
+      <a href="https://github.com/z1ki67" target="_blank" class="btn btn-ghost">🐙 GitHub</a>
+    </div>
+  </section>
+
+  <div class="sec-head" id="projects">
+    <h2 class="sec-title" data-ru="🛠 Проекты" data-en="🛠 Projects">🛠 Проекты</h2>
+    <div class="filters">
+      <button class="f-btn active" onclick="filterCards('all', this)" data-ru="Все (4)" data-en="All (4)">Все (4)</button>
+      <button class="f-btn" onclick="filterCards('app', this)" data-ru="Софт для ПК" data-en="Desktop Apps">Софт для ПК</button>
+      <button class="f-btn" onclick="filterCards('mc', this)" data-ru="Minecraft" data-en="Minecraft">Minecraft</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-cat="app">
+      <div>
+        <span class="badge">Windows 11 • v1.2.0</span>
+        <h3>WinDynamicIsland</h3>
+        <p data-ru="Умный плавающий остров для Windows 11 с маскотом Ноксом, полкой файлов, историей буфера, спидометром, трекером загрузок и таймером выключения ПК." data-en="Smart floating Dynamic Island for Windows 11 featuring Nox mascot, file shelf, clipboard history, network speedometer, download tracker, and PC shutdown timer.">Умный плавающий остров для Windows 11 с маскотом Ноксом, полкой файлов, историей буфера, спидометром, трекером загрузок и таймером выключения ПК.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">Windows 11</span><span class="tag">Nox Mascot</span></div>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/z1ki67/WinDynamicIsland" target="_blank" class="link-main" data-ru="Открыть проект" data-en="Open Project">Открыть проект</a>
+        <a href="https://github.com/z1ki67/WinDynamicIsland" target="_blank" class="link-sec">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="app">
+      <div>
+        <span class="badge">Modding Tool • v1.0.0</span>
+        <h3>CraftStudio</h3>
+        <p data-ru="Визуальная студия для создания рецептов Minecraft, ресурспаков, KubeJS-скриптов и предпросмотра 3D-блоков без ручного написания JSON." data-en="Visual studio for creating Minecraft recipes, resource packs, KubeJS scripts, and 3D block previews without hand-writing JSON.">Визуальная студия для создания рецептов Minecraft, ресурспаков, KubeJS-скриптов и предпросмотра 3D-блоков без ручного написания JSON.</p>
+        <div class="tags"><span class="tag">Fabric</span><span class="tag">Forge / NeoForge</span><span class="tag">KubeJS</span><span class="tag">3D Preview</span></div>
+      </div>
+      <div class="card-links">
+        <span class="link-soon" data-ru="Скоро на GitHub" data-en="Coming Soon on GitHub">Скоро на GitHub</span>
+        <a href="https://t.me/Ember_and_Brass" target="_blank" class="link-sec" data-ru="Новости в ТГ" data-en="Updates in TG">Новости в ТГ</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="mc">
+      <div>
+        <span class="badge">Modpack • Fabric 1.20.1</span>
+        <h3>Ember & Brass</h3>
+        <p data-ru="Сюжетно-инженерная RPG/Create сборка с 5 уникальными расами (Origins), ручным ресурспаком, стартовой мастерской, кооперативом (e4mc) и квестами." data-en="Story-driven RPG & Create modpack featuring 5 custom Origins, bespoke resource pack, starter workshop, co-op (e4mc), and bilingual quests.">Сюжетно-инженерная RPG/Create сборка с 5 уникальными расами (Origins), ручным ресурспаком, стартовой мастерской, кооперативом (e4mc) и квестами.</p>
+        <div class="tags"><span class="tag">Create</span><span class="tag">Origins</span><span class="tag">Dark Fantasy</span><span class="tag">Co-op</span></div>
+      </div>
+      <div class="card-links">
+        <a href="https://www.curseforge.com/minecraft/modpacks/ember-brass" target="_blank" class="link-main">CurseForge</a>
+        <a href="https://t.me/Ember_and_Brass" target="_blank" class="link-sec" data-ru="Девлог в ТГ" data-en="Telegram Devlog">Девлог в ТГ</a>
+      </div>
+    </div>
+
+    <div class="card" data-cat="mc">
+      <div>
+        <span class="badge">Content Mod • Fabric 1.20.1</span>
+        <h3>Relics of Ash</h3>
+        <p data-ru="Авторский контент-мод для Ember & Brass: пепельная руда с автоплавкой, огнеупорная броня и оружие, Башня Забытого Горна и босс Хранитель Горна." data-en="Custom content mod for Ember & Brass: auto-smelting ashen tools, fireproof armor, the Tower of the Forgotten Forge, and The Forge Warden boss.">Авторский контент-мод для Ember & Brass: пепельная руда с автоплавкой, огнеупорная броня и оружие, Башня Забытого Горна и босс Хранитель Горна.</p>
+        <div class="tags"><span class="tag">Custom Boss</span><span class="tag">Structures</span><span class="tag">Fabric 1.20.1</span></div>
+      </div>
+      <div class="card-links">
+        <a href="https://www.curseforge.com/minecraft/mc-mods/relics-of-ash" target="_blank" class="link-main">CurseForge</a>
+        <a href="https://t.me/Ember_and_Brass" target="_blank" class="link-sec" data-ru="Обзор в ТГ" data-en="Showcase">Обзор в ТГ</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-title" id="socials" data-ru="🌐 Соцсети и поддержка" data-en="🌐 Socials & Support">🌐 Соцсети и поддержка</h2>
+  <div class="socials">
+    <a href="https://t.me/Ember_and_Brass" target="_blank" class="soc-card"><div class="soc-icon">✈️</div><div class="soc-info"><b>Telegram Канал</b><span>@Ember_and_Brass</span></div></a>
+    <a href="https://github.com/z1ki67" target="_blank" class="soc-card"><div class="soc-icon">🐙</div><div class="soc-info"><b>GitHub</b><span>github.com/z1ki67</span></div></a>
+    <a href="https://www.curseforge.com/members/z1ki67/projects" target="_blank" class="soc-card"><div class="soc-icon">🔥</div><div class="soc-info"><b>CurseForge</b><span>z1ki67 • Projects</span></div></a>
+    <a href="https://modrinth.com/user/z1ki67" target="_blank" class="soc-card"><div class="soc-icon">🟢</div><div class="soc-info"><b>Modrinth</b><span>modrinth.com/user/z1ki67</span></div></a>
+    <a href="https://boosty.to/z1ki67" target="_blank" class="soc-card"><div class="soc-icon">💜</div><div class="soc-info"><b>Boosty</b><span>boosty.to/z1ki67</span></div></a>
+  </div>
+  <footer>© 2026 z1ki67 • Powered by Nox</footer>
+</div>
+
+<script>
+  let lang = "ru";
+  function toggleLang() {
+    lang = lang === "ru" ? "en" : "ru";
+    document.getElementById("langBtn").textContent = lang === "ru" ? "EN" : "RU";
+    document.querySelectorAll("[data-ru]").forEach(el => { el.textContent = el.getAttribute("data-" + lang); });
+  }
+  function filterCards(cat, btn) {
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".card").forEach(c => { c.style.display = (cat === "all" || c.getAttribute("data-cat") === cat) ? "flex" : "none"; });
+  }
+  function updateClock() {
+    const d = new Date();
+    document.getElementById("noxClock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  setInterval(updateClock, 1000); updateClock();
+
+  const canvas = document.getElementById("noxCanvas"), ctx = canvas.getContext("2d");
+  const emotions = [{ id: "normal", label: "Nox" }, { id: "dance", label: "💃 Dance" }, { id: "love", label: "❤️ Love" }, { id: "cool", label: "😎 Cool" }, { id: "happy", label: "😊 Happy" }];
+  let emoIdx = 0, mx = window.innerWidth / 2, my = 100, phase = 0;
+  window.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  function cycleEmotion() { emoIdx = (emoIdx + 1) % emotions.length; document.getElementById("noxEmoTag").textContent = emotions[emoIdx].label; }
+
+  function drawNox() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const rect = canvas.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    const dx = Math.max(-3, Math.min(3, (mx - cx) / 80)), dy = Math.max(-2, Math.min(2, (my - cy) / 80));
+    const emo = emotions[emoIdx].id; phase += 0.06;
+    ctx.strokeStyle = "#ffffff"; ctx.fillStyle = "#ffffff"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+
+    if (emo === "normal") {
+      [13, 31].forEach(x => { ctx.beginPath(); ctx.roundRect(x - 5 + dx, 4 + dy, 10, 14, 5); ctx.fill(); });
+    } else if (emo === "happy") {
+      [13, 31].forEach(x => { ctx.beginPath(); ctx.arc(x + dx * 0.5, 13 + dy * 0.5, 5, Math.PI, 0); ctx.stroke(); });
+    } else if (emo === "dance") {
+      const sway = Math.sin(phase) * 1.8, b1 = Math.sin(phase * 2) * 1.3, b2 = Math.sin(phase * 2 + Math.PI) * 1.3;
+      [[13, b1], [31, b2]].forEach(([x, b]) => { ctx.beginPath(); ctx.arc(x + sway, 13 + b, 4.8, Math.PI, 0); ctx.stroke(); });
+      ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px sans-serif"; ctx.fillText("♪", 35 + sway, 9 + Math.cos(phase * 2) * 2);
+    } else if (emo === "love") {
+      ctx.fillStyle = "#f43f5e"; ctx.font = "bold 13px sans-serif"; ctx.fillText("♥", 7 + dx * 0.6, 16 + dy * 0.6); ctx.fillText("♥", 25 + dx * 0.6, 16 + dy * 0.6);
+    } else if (emo === "cool") {
+      ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(6 + dx, 5 + dy, 13, 11, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(25 + dx, 5 + dy, 13, 11, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(19 + dx, 9 + dy); ctx.lineTo(25 + dx, 9 + dy); ctx.stroke();
+    }
+    requestAnimationFrame(drawNox);
+  }
+  drawNox();
+</script>
+</body>
+</html>
+
