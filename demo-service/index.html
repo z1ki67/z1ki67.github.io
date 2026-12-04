@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТехноМастер — Ремонт и сборка ПК в Москве</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 16px; }
+  .brand { font-size: 20px; font-weight: 900; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--primary); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-right a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .nav-right a:hover { color: var(--primary); }
+  .btn-sm {
+    background: var(--primary); color: #fff !important; padding: 8px 16px; border-radius: 10px;
+    font-weight: 700 !important; transition: 0.2s;
+  }
+  .btn-sm:hover { background: var(--primary-hover); }
+
+  /* Первый экран */
+  .hero { padding: 64px 0 56px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+  .city-badge {
+    display: inline-block; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 800;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero h1 { font-size: clamp(30px, 4.5vw, 46px); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+  .hero p { color: var(--muted); font-size: 16px; margin-bottom: 26px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-main {
+    background: var(--primary); color: #fff; padding: 13px 24px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 15px; transition: 0.2s;
+  }
+  .btn-main:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 13px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 26px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  }
+  .stat-row { display: flex; flex-direction: column; gap: 16px; }
+  .stat-item b { display: block; font-size: 22px; color: var(--primary); }
+  .stat-item span { font-size: 13px; color: var(--muted); }
+
+  /* Секции и прайс */
+  section { padding: 48px 0; }
+  h2 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .p-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
+  }
+  .p-card:hover { border-color: var(--primary); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08); }
+  .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .p-top h3 { font-size: 17px; font-weight: 800; }
+  .p-cost { font-size: 18px; font-weight: 900; color: var(--primary); white-space: nowrap; }
+  .p-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .btn-pick {
+    width: 100%; padding: 9px; border-radius: 10px; border: 1px solid #bfdbfe; background: #eff6ff;
+    color: var(--primary); font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+  }
+  .btn-pick:hover { background: var(--primary); color: #fff; }
+
+  /* Форма заявки */
+  .order-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 32px; max-width: 560px; margin: 0 auto; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14px; font-family: inherit; background: #f8fafc; color: var(--text);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+  .btn-submit {
+    width: 100%; padding: 13px; border: none; border-radius: 12px; background: var(--primary);
+    color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s;
+  }
+  .btn-submit:hover { background: var(--primary-hover); }
+  .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding: 36px 0; }
+    .nav-right a:not(.btn-sm) { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">💻 Техно<span>Мастер</span></div>
+    <div class="nav-right">
+      <a href="#services">Услуги и цены</a>
+      <a href="#order">Оставить заявку</a>
+      <a href="../index.html">Портфолио z1ki67</a>
+      <a href="#order" class="btn-sm">Вызвать мастера</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="hero">
+    <div>
+      <span class="city-badge">📍 Москва • Выезд за 40 минут</span>
+      <h1>Профессиональный ремонт и сборка ПК с гарантией</h1>
+      <p>Чистка от пыли, замена термопасты, установка Windows, настройка программ и кастомная сборка игровых компьютеров под ваш бюджет.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn-main">Оставить заявку</a>
+        <a href="#services" class="btn-outline">Смотреть прайс</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat-item"><b>0 ₽</b><span>Бесплатная диагностика при ремонте</span></div>
+        <div class="stat-item"><b>12 мес.</b><span>Официальная гарантия на все работы</span></div>
+        <div class="stat-item"><b>4.9 ★</b><span>Более 180 довольных клиентов</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>Популярные услуги</h2>
+    <p class="sub">Нажмите «Выбрать услугу», чтобы она автоматически подставилась в форму заявки.</p>
+    <div class="price-grid">
+      <div class="p-card">
+        <div>
+          <div class="p-top"><h3>Чистка ПК + термопаста</h3><span class="p-cost">1 200 ₽</span></div>
+          <p>Полная разборка системы охлаждения, удаление пыли и нанесение термопасты MX-4.</p>
+        </div>
+        <button class="btn-pick" onclick="pickService('Чистка ПК + термопаста (1 200 ₽)')">Выбрать услугу</button>
+      </div>
+
+      <div class="p-card">
+        <div>
+          <div class="p-top"><h3>Установка Windows + драйверы</h3><span class="p-cost">1 000 ₽</span></div>
+          <p>Чистая установка Windows 10/11, настройка всех драйверов и базового пакета программ.</p>
+        </div>
+        <button class="btn-pick" onclick="pickService('Установка Windows + драйверы (1 000 ₽)')">Выбрать услугу</button>
+      </div>
+
+      <div class="p-card">
+        <div>
+          <div class="p-top"><h3>Сборка игрового ПК</h3><span class="p-cost">2 500 ₽</span></div>
+          <p>Подбор комплектующих, аккуратный кабель-менеджмент, настройка BIOS и стресс-тест.</p>
+        </div>
+        <button class="btn-pick" onclick="pickService('Сборка игрового ПК (2 500 ₽)')">Выбрать услугу</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="order-box">
+      <h2 style="text-align:center; font-size:24px;">Онлайн-заявка мастеру</h2>
+      <p class="sub" style="text-align:center; margin-bottom:20px;">Перезвоним или напишем в мессенджер в течение 10 минут.</p>
+      <form onsubmit="sendDirect(event)">
+        <div class="field"><label>Ваше имя</label><input type="text" id="cName" placeholder="Например, Дмитрий" required></div>
+        <div class="field"><label>Телефон для связи</label><input type="text" id="cPhone" placeholder="+7 (999) 000-00-00" required></div>
+        <div class="field"><label>Выбранная услуга</label><input type="text" id="clientService" value="Чистка ПК + термопаста (1 200 ₽)"></div>
+        <div class="field"><label>Комментарий (необязательно)</label><textarea id="cNote" rows="2" placeholder="Опишите проблему или удобное время"></textarea></div>
+        <button type="submit" class="btn-submit">Оформить заявку в Telegram</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© 2026 ТехноМастер • Демо-шаблон сайта для бизнеса (создано z1ki67)</div></footer>
+<script>
+  const MASTER_TG = "example_master";
+
+  function pickService(n) {
+    document.getElementById("clientService").value = n;
+    document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function sendDirect(e) {
+    e.preventDefault();
+    const name = document.getElementById("cName").value.trim();
+    const phone = document.getElementById("cPhone").value.trim();
+    const service = document.getElementById("clientService").value.trim();
+    const note = document.getElementById("cNote").value.trim();
+
+    const text = "Здравствуйте! Новая заявка с сайта:\nИмя: " + name + "\nТелефон: " + phone + "\nУслуга: " + service + (note ? "\nКомментарий: " + note : "");
+    const url = "tg://resolve?domain=" + MASTER_TG + "&text=" + encodeURIComponent(text);
+
+    const m = document.getElementById("statusMsg");
+    m.style.color = "#16a34a";
+    m.textContent = "✅ Открываем приложение Telegram с готовым текстом заявки...";
+    window.location.href = url;
+  }
+</script>
+</body>
+</html>
+
